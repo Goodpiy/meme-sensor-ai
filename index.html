@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 SCUBA DANCE - AI Gesture Recognition with Epic Particles</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- MediaPipe CDN -->
+    <script async src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+</head>
+<body>
+    <!-- Animated Background Gradient -->
+    <div class="animated-bg"></div>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Video Feed -->
+        <div class="video-wrapper">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="canvas-output" class="canvas-overlay"></canvas>
+            <canvas id="particle-canvas" class="particle-overlay"></canvas>
+            
+            <!-- Neon Border Glow -->
+            <div class="neon-border"></div>
+        </div>
+        
+        <!-- Status Display -->
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-label">LEFT HAND</span>
+                <div class="status-indicator" id="left-hand-indicator"></div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">RIGHT HAND</span>
+                <div class="status-indicator" id="right-hand-indicator"></div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">MOUTH COVER</span>
+                <div class="status-indicator" id="mouth-indicator"></div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">WAVE MOTION</span>
+                <div class="status-indicator" id="wave-indicator"></div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">FPS</span>
+                <div class="status-value" id="fps-counter">0</div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">PARTICLES</span>
+                <div class="status-value" id="particle-counter">0</div>
+            </div>
+        </div>
+        
+        <!-- Gesture Trigger Overlay -->
+        <div id="scuba-overlay" class="scuba-overlay hidden">
+            <div class="scuba-content">
+                <div class="scuba-text animated-text">
+                    🔥 SCUBA DANCE ACTIVATED 🔥
+                </div>
+            </div>
+        </div>
+        
+        <!-- Media Container (Video) -->
+        <div id="video-player" class="media-player hidden">
+            <video id="dance-video" loop muted playsinline>
+                <source src="dance.mp4" type="video/mp4">
+            </video>
+            <button id="close-video" class="close-btn">✕</button>
+        </div>
+        
+        <!-- Audio -->
+        <audio id="scuba-audio" preload="auto">
+            <source src="sound.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button id="start-btn" class="control-btn active">START</button>
+            <button id="stop-btn" class="control-btn">STOP</button>
+            <button id="fullscreen-btn" class="control-btn">FULLSCREEN</button>
+        </div>
+        
+        <!-- Debug Info -->
+        <div class="debug-panel" id="debug-panel">
+            <p>📊 State: <span id="state-display">IDLE</span></p>
+            <p>📏 Mouth: <span id="mouth-distance">--</span></p>
+            <p>👋 Wave: <span id="wave-count">0</span></p>
+            <p>💪 Conf: <span id="confidence">0%</span></p>
+            <p>🔋 Pool: <span id="pool-usage">0%</span></p>
+            <p>📷 Camera: <span id="camera-status">OFF</span></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    
+    <!-- Debug & Check MediaPipe -->
+    <script>
+        window.addEventListener('load', () => {
+            console.log('🚀 Page loaded, checking MediaPipe...');
+            
+            setTimeout(() => {
+                if (!window.mediapipe) {
+                    console.error('❌ MediaPipe failed to load');
+                    document.getElementById('debug-panel').insertAdjacentHTML('beforeend', 
+                        '<p style="color: #ff0000;">⚠️ MediaPipe failed to load - check internet</p>');
+                } else {
+                    console.log('✅ MediaPipe loaded successfully');
+                    console.log('Available modules:', {
+                        Hands: !!window.mediapipe.Hands,
+                        FaceMesh: !!window.mediapipe.FaceMesh,
+                        Camera: !!window.mediapipe.Camera
+                    });
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
